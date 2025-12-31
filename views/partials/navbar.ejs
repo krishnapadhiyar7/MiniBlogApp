@@ -1,0 +1,28 @@
+<header>
+  <h1 style="display: flex; align-items: center; gap: 10px;">
+    <img
+      src="/logo.svg"
+      alt="InkFlow"
+      width="32"
+      height="32"
+      style="display: block;"
+    />
+    InkFlow
+  </h1>
+
+  <div class="header-controls">
+    <a href="/" class="nav-link">Home</a>
+    <a href="/blog" class="nav-link">Blogs</a>
+
+    <% if (currentUser) { %>
+      <a href="/users/<%= currentUser %>" class="nav-link">Profile</a>
+      <a href="/dashboard" class="nav-link">Dashboard</a>
+
+      <form method="POST" action="/logout" style="display:inline;">
+        <button class="nav-link" type="submit">Logout</button>
+      </form>
+    <% } else { %>
+      <a href="/login" class="nav-link">Login</a>
+    <% } %>
+  </div>
+</header>

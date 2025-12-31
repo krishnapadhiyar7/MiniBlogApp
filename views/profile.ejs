@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>@<%= profileUser %> | Profile</title>
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+</head>
+<body>
+  <%- include("partials/navbar") %>
+
+  <main class="posts-container">
+    <h2>@<%= profileUser %></h2>
+
+    <p>
+      📝 Blogs: <strong><%= userPosts.length %></strong> |
+      ❤️ Likes received: <strong><%= totalLikes %></strong>
+    </p>
+
+    <hr />
+
+    <% userPosts.forEach(post => { %>
+      <div class="post-card">
+        <p><%= post.content.slice(0,120) %>...</p>
+
+        <div class="post-actions">
+          <a href="/blog/<%= post.id %>" class="action-btn">Read</a>
+
+          <% if (currentUser === profileUser) { %>
+            <a href="/blog/<%= post.id %>/edit" class="action-btn">Edit</a>
+          <% } %>
+        </div>
+      </div>
+    <% }) %>
+  </main>
+
+  <%- include("partials/fab") %>
+</body>
+</html>

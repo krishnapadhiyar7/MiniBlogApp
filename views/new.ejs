@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Write Blog</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+  </head>
+  <body>
+    <%- include("partials/navbar") %>
+
+    <form action="/write" method="POST" class="form-box">
+      <input name="username" placeholder="Your name" required />
+      <textarea
+        name="content"
+        placeholder="Write your blog..."
+        required
+      ></textarea>
+      <p id="count">0 words</p>
+      <button class="action-btn">Publish</button>
+    </form>
+
+    <script>
+      const fab = document.getElementById("fab");
+      const fabToggle = document.getElementById("fabToggle");
+
+      // Toggle menu
+      fabToggle.addEventListener("click", (e) => {
+        e.stopPropagation();
+        fab.classList.toggle("active");
+      });
+
+      // Close when clicking outside
+      document.addEventListener("click", (e) => {
+        if (!fab.contains(e.target)) {
+          fab.classList.remove("active");
+        }
+      });
+
+      const textarea = document.querySelector("textarea");
+      const count = document.getElementById("count");
+
+      textarea.addEventListener("input", () => {
+        const words = textarea.value.trim().split(/\s+/).filter(Boolean);
+        count.innerText = words.length + " words";
+      });
+    </script>
+  </body>
+</html>

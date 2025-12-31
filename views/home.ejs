@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>InkFlow</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+  </head>
+  <body>
+    <%- include("partials/navbar") %>
+
+    <main class="home">
+      <h2>Share your thoughts with the world</h2>
+      <p>A real-world blogging platform built with Express & EJS.</p>
+
+      <div class="home-actions">
+        <a href="/blog" class="action-btn">Read Blogs</a>
+        <a href="/write" class="action-btn">Write Blog</a>
+      </div>
+    </main>
+    <a href="/write" class="fab">+</a>
+    <%- include("partials/fab") %>
+    <script>
+      const fab = document.getElementById("fab");
+      const fabToggle = document.getElementById("fabToggle");
+
+      // Toggle menu
+      fabToggle.addEventListener("click", (e) => {
+        e.stopPropagation();
+        fab.classList.toggle("active");
+      });
+
+      // Close when clicking outside
+      document.addEventListener("click", (e) => {
+        if (!fab.contains(e.target)) {
+          fab.classList.remove("active");
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login</title>
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+</head>
+<body>
+  <%- include("partials/navbar") %>
+
+  <form method="POST" action="/login" class="form-box">
+    <h2>Login</h2>
+    <input name="username" placeholder="Enter username" required />
+    <button class="action-btn">Login</button>
+  </form>
+</body>
+</html>

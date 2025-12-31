@@ -1,0 +1,508 @@
+/* =======================
+   GLOBAL RESET & TOKENS
+======================= */
+:root {
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --primary: #2563eb;
+  --primary-dark: #1e40af;
+  --text: #0f172a;
+  --muted: #64748b;
+  --border: #e5e7eb;
+  --radius: 14px;
+  --shadow: 0 10px 30px rgba(0,0,0,0.06);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+
+
+body {
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  animation: fadeIn 0.4s ease;
+}
+
+/* ===== PAGE FADE IN ===== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* =======================
+   NAVBAR
+======================= */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255,255,255,0.9);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 18px 48px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header h1 {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.header-controls a,
+.header-controls button {
+  margin-left: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.header-controls a:hover,
+.header-controls button:hover {
+  color: var(--text);
+}
+
+/* =======================
+   LAYOUT CONTAINERS
+======================= */
+.posts-container,
+.home,
+.form-box {
+  max-width: 820px;
+  margin: 64px auto;
+  padding: 0 20px;
+}
+
+/* =======================
+   HOME
+======================= */
+.home {
+  text-align: center;
+  margin-top: 120px;
+}
+
+.home h2 {
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  margin-bottom: 16px;
+}
+
+.home p {
+  color: var(--muted);
+  font-size: 18px;
+  max-width: 520px;
+  margin: 0 auto 36px;
+}
+
+.home-actions {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+/* =======================
+   BUTTONS
+======================= */
+.action-btn,
+button {
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  font-weight: 500;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  text-decoration: none;
+}
+
+.action-btn:hover,
+button:hover {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+/* =======================
+   SEARCH
+======================= */
+.search-box {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 36px;
+}
+
+.search-box input {
+  flex: 1;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  font-size: 14px;
+}
+
+.search-box input:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+/* =======================
+   POST CARD
+======================= */
+.post-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 28px;
+  margin-bottom: 28px;
+  box-shadow: var(--shadow);
+  transition: transform 0.25s ease;
+}
+
+.post-card:hover {
+  transform: translateY(-4px);
+}
+
+.post-card h3 {
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.post-card h3 a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.post-card h3 a:hover {
+  text-decoration: underline;
+}
+
+.post-card p {
+  color: #334155;
+  font-size: 15px;
+}
+
+/* =======================
+   META & ACTIONS
+======================= */
+.timestamp {
+  display: block;
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ===== FIX EDIT & DELETE BUTTON SYMMETRY ===== */
+.post-actions {
+  display: flex;
+  align-items: center;   /* 🔥 vertical alignment */
+  gap: 12px;
+}
+
+.post-actions .action-btn {
+  display: inline-flex;          /* 🔥 same layout model */
+  align-items: center;
+  justify-content: center;
+
+  height: 38px;                  /* 🔥 force same height */
+  padding: 0 18px;
+
+  line-height: 1;                /* 🔥 remove font offset */
+  box-sizing: border-box;
+
+  border-radius: 999px;
+}
+
+/* remove default button quirks */
+.post-actions form {
+  margin: 0;
+}
+
+.post-actions button.action-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: transparent; /* 🔥 key fix */
+}
+
+
+/* =======================
+   FORMS
+======================= */
+.form-box {
+  background: var(--card);
+  padding: 36px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.form-box h2 {
+  margin-bottom: 20px;
+}
+
+.form-box input,
+.form-box textarea {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+
+.form-box textarea {
+  min-height: 160px;
+}
+
+/* =======================
+   COMMENTS
+======================= */
+.comments {
+  margin-top: 40px;
+}
+
+.comments p {
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+/* =======================
+   EMPTY STATES
+======================= */
+.no-posts {
+  text-align: center;
+  color: var(--muted);
+  margin-top: 80px;
+}
+
+/* =======================
+   FAB (Already Perfect)
+======================= */
+.fab-container {
+  position: fixed;
+  bottom: 36px;
+  right: 36px;
+  z-index: 100;
+}
+
+
+.fab-main {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+
+  background-color: var(--primary);
+  color: white;
+
+  font-size: 34px;               /* slightly larger */
+  font-weight: 400;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* 🔥 OPTICAL CENTERING FIX */
+  line-height: 1;
+  transform: translateY(-1px);   /* key fix */
+
+  box-shadow: 0 18px 45px rgba(37,99,235,0.45);
+  cursor: pointer;
+
+  transition:
+    transform 0.4s ease,
+    background-color 0.4s ease;
+}
+
+
+.fab-menu {
+  position: absolute;
+  bottom: 86px;                /* aligns with bigger FAB */
+  right: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease;
+}
+
+.fab-menu::before {
+  content: "";
+  position: absolute;
+  bottom: -28px;              /* connects to FAB */
+  right: 0;
+  width: 100%;
+  height: 28px;               /* hover buffer */
+  background: transparent;
+}
+
+
+/* SHOW MENU */
+.fab-container:hover .fab-menu {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+
+
+.fab-container:hover .fab-menu {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.fab-item {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+  min-width: 200px;
+  height: 44px;
+
+  padding: 0 18px;
+  border-radius: 999px;
+
+  background-color: white;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+
+  white-space: nowrap;
+  text-decoration: none;   /* 🔥 removes underline */
+
+  box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+
+  transition:
+    transform 0.25s ease,
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.fab-item:hover {
+  background-color: var(--primary);
+  color: white;
+  transform: translateX(-6px);
+}
+
+
+
+.fab-item:hover {
+  text-decoration: none;   /* 🔥 ensures no underline on hover */
+  background-color: var(--primary);
+  color: white;
+  transform: translateX(-6px);
+}
+
+.fab-plus {
+  position: relative;
+  width: 20px;
+  height: 20px;
+}
+
+.fab-plus::before,
+.fab-plus::after {
+  content: "";
+  position: absolute;
+  background: white;
+  border-radius: 2px;
+}
+
+.fab-plus::before {
+  width: 100%;
+  height: 3px;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+}
+
+.fab-plus::after {
+  height: 100%;
+  width: 3px;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+}
+
+
+
+/* ===== FINAL FIX: FORCE HOVER FOR ACTION BUTTONS ===== */
+a.action-btn:hover,
+button.action-btn:hover {
+  background-color: var(--primary) !important;
+  color: #ffffff !important;
+  border-color: var(--primary) !important;
+}
+
+button.action-btn {
+  background-color: transparent;
+  border: 1px solid var(--border);
+}
+
+/* ===== SPACE BETWEEN BLOG CONTENT & ACTION BUTTONS ===== */
+.post-card p {
+  margin-bottom: 16px;   /* clean, subtle gap */
+}
+/* ===== NORMALIZE EDIT & DELETE FONT WEIGHT ===== */
+a.action-btn,
+button.action-btn {
+  font-weight: 500;        /* force same weight */
+  font-family: inherit;   /* same font source */
+  letter-spacing: 0;      /* remove subtle glyph diff */
+}
+
+button.action-btn {
+  font-synthesis: none;   /* prevents fake bold */
+}
+/* ===== DELETE BUTTON: DESTRUCTIVE HOVER ===== */
+button.action-btn:hover {
+  background-color: #dc2626 !important; /* red */
+  border-color: #dc2626 !important;
+  color: #ffffff !important;
+}
+/* ===== CARD ACCENT ON HOVER ===== */
+.post-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.post-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--primary);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.post-card:hover::before {
+  opacity: 1;
+}

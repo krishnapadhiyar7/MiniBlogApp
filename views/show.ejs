@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Blog</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+  </head>
+  <body>
+    <div class="post-card">
+      <%- include("partials/navbar") %>
+      <main class="posts-container">
+        <div class="post-card">
+          <h3>
+            <a href="/users/<%= post.username %>"> @<%= post.username %> </a>
+          </h3>
+
+          <p><%= post.content %></p>
+
+          <form method="POST" action="/blog/<%= post.id %>/like">
+            <button class="action-btn">
+              ❤️ <%= post.likes.length %> <% if (currentUser &&
+              post.likes.includes(currentUser)) { %> (Liked) <% } %>
+            </button>
+          </form>
+
+          <h4>Comments</h4>
+
+          <% post.comments.forEach(c => { %>
+          <p><strong>@<%= c.user %>:</strong> <%= c.text %></p>
+          <% }) %> <% if (currentUser) { %>
+          <form method="POST" action="/blog/<%= post.id %>/comment">
+            <input name="comment" placeholder="Write a comment..." required />
+            <button class="action-btn">Comment</button>
+          </form>
+          <% } %>
+        </div>
+      </main>
+
+      <%- include("partials/fab") %>
+    </div>
+  </body>
+</html>

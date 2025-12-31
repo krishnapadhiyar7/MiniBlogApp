@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Blogs</title>
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+</head>
+<body>
+  <%- include("partials/navbar") %>
+
+  <main class="posts-container">
+    <% posts.forEach(post => { %>
+      <div class="post-card">
+        <h3>@<%= post.username %></h3>
+        <p><%= post.content.slice(0,150) %>...</p>
+
+        <div class="post-actions">
+          <a href="/blog/<%= post.id %>" class="action-btn">Read</a>
+        </div>
+      </div>
+    <% }) %>
+  </main>
+
+  <%- include("partials/fab") %>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Edit Blog</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+  </head>
+  <body>
+    <%- include("partials/navbar") %>
+
+    <form
+      method="POST"
+      action="/blog/<%= post.id %>?_method=PATCH"
+      class="form-box"
+    >
+      <textarea name="content"><%= post.content %></textarea>
+      <button class="action-btn">Update</button>
+    </form>
+    <a href="/write" class="fab">+</a>
+    <%- include("partials/fab") %>
+    <script>
+      const fab = document.getElementById("fab");
+      const fabToggle = document.getElementById("fabToggle");
+
+      // Toggle menu
+      fabToggle.addEventListener("click", (e) => {
+        e.stopPropagation();
+        fab.classList.toggle("active");
+      });
+
+      // Close when clicking outside
+      document.addEventListener("click", (e) => {
+        if (!fab.contains(e.target)) {
+          fab.classList.remove("active");
+        }
+      });
+    </script>
+  </body>
+</html>

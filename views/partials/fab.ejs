@@ -1,0 +1,15 @@
+<div class="fab-container">
+  <div class="fab-main">
+    <span class="fab-plus"></span>
+  </div>
+
+  <div class="fab-menu">
+    <% if (currentUser) { %>
+    <a href="/write" class="fab-item">✍️ Write Blog</a>
+    <% } else { %>
+    <a href="/login" class="fab-item">🔐 Login to Write</a>
+    <% } %>
+
+    <a href="/blog" class="fab-item">📚 All Blogs</a>
+  </div>
+</div>

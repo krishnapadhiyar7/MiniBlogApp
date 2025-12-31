@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Dashboard</title>
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+</head>
+<body>
+  <%- include("partials/navbar") %>
+
+  <main class="posts-container">
+    <h2>My Blogs</h2>
+
+    <% myPosts.forEach(post => { %>
+      <div class="post-card">
+        <p><%= post.content.slice(0,120) %>...</p>
+
+        <div class="post-actions">
+          <a href="/blog/<%= post.id %>/edit" class="action-btn">Edit</a>
+          <form method="POST" action="/blog/<%= post.id %>?_method=DELETE">
+            <button class="action-btn">Delete</button>
+          </form>
+        </div>
+      </div>
+    <% }) %>
+  </main>
+</body>
+</html>
